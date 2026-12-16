@@ -1,0 +1,95 @@
+.dance {
+  padding: 7rem 1.2rem 8rem;
+  text-align: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 55%, rgba(201, 165, 92, 0.14), transparent 45%),
+    var(--bg-dark);
+}
+
+/* tasveer + ghoomte hue rings */
+.dance-stage {
+  position: relative;
+  width: min(330px, 78vw);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto;
+}
+
+.dance-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  box-shadow:
+    0 0 0 8px var(--bg-dark),
+    0 0 0 9px rgba(201, 165, 92, 0.6),
+    0 0 60px rgba(243, 229, 171, 0.25);
+  z-index: 1;
+}
+.dance-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: breathe 8s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  to { scale: 1.08; }
+}
+
+/* bahar ke do dashed rings */
+.dance-ring {
+  position: absolute;
+  inset: -26px;
+  border-radius: 50%;
+  border: 1px dashed rgba(201, 165, 92, 0.55);
+  animation: ringPulse 4s ease-in-out infinite;
+}
+.dance-ring.two {
+  inset: -44px;
+  border-style: dotted;
+  border-color: rgba(201, 165, 92, 0.35);
+  animation-delay: -2s;
+}
+/* rings aahista se phail kar wapas aate hain, dil ki dhadkan jaise */
+/* "scale" alag property hai, is liye GSAP ki transform animation se nahi takrati */
+@keyframes ringPulse {
+  0%, 100% { scale: 1; }
+  50%      { scale: 1.06; }
+}
+
+/* ---------- Music notes ---------- */
+.notes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.notes span {
+  position: absolute;
+  bottom: 10%;
+  left: calc(var(--i) * 13% - 4%);
+  font-size: calc(1.1rem + (var(--i) * 0.12rem));
+  color: var(--gold-light);
+  text-shadow: 0 0 10px rgba(201, 165, 92, 0.8);
+  opacity: 0;
+  animation: noteUp 6s ease-in infinite;
+  animation-delay: calc(var(--i) * 0.75s);
+}
+@keyframes noteUp {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(-10deg); }
+  15%  { opacity: 1; }
+  80%  { opacity: 0.8; }
+  100% { opacity: 0; transform: translate(30px, -320px) rotate(15deg); }
+}
+
+.dance-quote {
+  max-width: 520px;
+  margin: 4.5rem auto 0;
+  position: relative;
+  font-size: clamp(1.15rem, 4vw, 1.4rem);
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--cream);
+  opacity: 0.9;
+}

@@ -1,0 +1,67 @@
+.dua {
+  position: relative;
+  padding: 7rem 1.2rem;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.dua-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url("/images/dua-bg.jpg") center / cover no-repeat fixed;
+  filter: blur(2px) saturate(0.7);
+}
+.dua::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--bg-dark) 0%, rgba(26, 18, 11, 0.86) 30%, rgba(26, 18, 11, 0.86) 70%, var(--bg-dark) 100%);
+}
+
+.dua-card {
+  position: relative;
+  max-width: 720px;
+  padding: 3.5rem clamp(1.4rem, 5vw, 4rem);
+  text-align: center;
+  border: 1px solid rgba(201, 165, 92, 0.45);
+  background: rgba(13, 9, 7, 0.55);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* chaaron konon par gold L-shape */
+.corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--gold);
+}
+.corner.tl { top: -8px;    left: -8px;  border-right: 0; border-bottom: 0; }
+.corner.tr { top: -8px;    right: -8px; border-left: 0;  border-bottom: 0; }
+.corner.bl { bottom: -8px; left: -8px;  border-right: 0; border-top: 0; }
+.corner.br { bottom: -8px; right: -8px; border-left: 0;  border-top: 0; }
+
+.dua-arabic {
+  margin: 1.6rem 0 0.4rem;
+  font-size: clamp(1.6rem, 5.5vw, 2.4rem);
+  line-height: 1.9;
+  color: var(--gold-light);
+}
+
+.dua-translation {
+  margin-top: 1.4rem;
+  font-size: clamp(1.1rem, 3.8vw, 1.35rem);
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--cream);
+  opacity: 0.9;
+}
+
+/* mobile par "fixed" background theek nahi chalta */
+@media (max-width: 800px) {
+  .dua-bg { background-attachment: scroll; }
+}

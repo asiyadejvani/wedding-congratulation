@@ -1,0 +1,63 @@
+.music-btn {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 120;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: rgba(13, 9, 7, 0.75);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(201, 165, 92, 0.35);
+  animation: btnIn 0.8s ease 1s both;
+  transition: transform 0.3s ease;
+}
+.music-btn:hover { transform: scale(1.08); }
+
+/* naachti hui lakeerein (equalizer) */
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+}
+.bars i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--gold-light);
+  transform-origin: bottom;
+  animation: eq 1s ease-in-out infinite;
+}
+.bars i:nth-child(2) { animation-delay: -0.3s; }
+.bars i:nth-child(3) { animation-delay: -0.6s; }
+.bars i:nth-child(4) { animation-delay: -0.15s; }
+
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.25); }
+  50%      { transform: scaleY(1); }
+}
+
+/* band hone par lakeerein ruk jati hain aur upar se cross */
+.music-btn.is-muted .bars i {
+  animation: none;
+  transform: scaleY(0.25);
+  opacity: 0.6;
+}
+.music-btn.is-muted::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 1.5px;
+  background: var(--gold);
+  transform: rotate(-45deg);
+}
+
+@keyframes btnIn {
+  from { opacity: 0; transform: scale(0.5); }
+}

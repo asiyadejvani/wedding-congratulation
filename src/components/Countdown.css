@@ -1,0 +1,66 @@
+.countdown {
+  padding: 6rem 1rem;
+  text-align: center;
+  background: linear-gradient(180deg, var(--bg-dark), var(--bg), var(--bg-dark));
+  position: relative;
+}
+
+/* section ke upar patli gold lakeer */
+.countdown::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.timer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(0.6rem, 3vw, 1.5rem);
+}
+
+/* jharokha shape wala dabba */
+.time-box {
+  width: clamp(72px, 20vw, 115px);
+  padding: 1.8rem 0 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 60px 60px 6px 6px;
+  background: linear-gradient(180deg, var(--brown), var(--bg));
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    inset 0 0 20px rgba(201, 165, 92, 0.08);
+  overflow: hidden;
+}
+
+.time-value {
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  font-weight: 600;
+  color: var(--gold-light);
+  animation: tick 0.5s ease;
+}
+
+@keyframes tick {
+  from { transform: translateY(-12px); opacity: 0; }
+}
+
+.time-label {
+  margin-top: 0.3rem;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.celebrate {
+  margin-top: 1rem;
+  font-size: 1.3rem;
+  color: var(--cream);
+}

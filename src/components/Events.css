@@ -1,0 +1,208 @@
+.events {
+  position: relative;
+  padding: 7rem 1.2rem 6rem;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(92, 64, 51, 0.25), transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(92, 64, 51, 0.22), transparent 40%),
+    var(--bg-dark);
+}
+
+.event-list {
+  max-width: 1050px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5rem, 10vw, 8rem);
+}
+
+/* ---------- Ek event ki row ---------- */
+.event {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+.event.flipped .event-media { order: 2; }
+.event.flipped .event-text  { order: 1; text-align: right; }
+.event.flipped .event-line  { margin-left: auto; }
+
+/* ---------- Tasveer ka arch frame ---------- */
+.event-media {
+  position: relative;
+  width: min(380px, 100%);
+  justify-self: center;
+}
+
+/* frame ke peeche thoda khiska hua gold outline */
+.outline {
+  position: absolute;
+  inset: 0;
+  translate: 14px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 999px 999px 10px 10px;
+  opacity: 0.55;
+}
+.event.flipped .outline { translate: -14px 14px; }
+
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  padding: 7px;
+  overflow: hidden;
+  border: 1px solid var(--gold);
+  border-radius: 999px 999px 10px 10px;
+  background: var(--bg);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65);
+  isolation: isolate;
+}
+/* andar ki gol kinaron wali khirki */
+.frame-window {
+  position: absolute;
+  inset: 7px;
+  overflow: hidden;
+  border-radius: 999px 999px 6px 6px;
+  /* "round" se video ke kone bhi gol kat-te hain. GSAP isay neeche se khol kar animate karta hai */
+  clip-path: inset(0% 0% 0% 0% round 999px 999px 6px 6px);
+}
+.frame-media {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 116%; /* parallax ke liye thodi lambi */
+  object-fit: cover;
+  object-position: center 70%;
+  filter: sepia(0.12) brightness(0.92);
+  transition: filter 1.2s ease;
+}
+/* neeche halka sa andhera */
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 999px 999px 6px 6px;
+  background: linear-gradient(transparent 60%, rgba(13, 9, 7, 0.55));
+  pointer-events: none;
+  z-index: 1;
+}
+.event-media:hover .frame-media {
+  filter: sepia(0) brightness(1.05);
+}
+
+/* number wala gol badge */
+.badge {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: var(--bg-dark);
+  color: var(--gold-light);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  box-shadow: 0 0 18px rgba(201, 165, 92, 0.35);
+  z-index: 2;
+}
+
+/* ---------- Text ---------- */
+.event-text {
+  position: relative;
+}
+
+/* peeche bada sa halka number */
+.event-number {
+  position: absolute;
+  top: -3.2rem;
+  left: -0.5rem;
+  font-size: clamp(6rem, 14vw, 9rem);
+  font-weight: 600;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201, 165, 92, 0.18);
+  pointer-events: none;
+  user-select: none;
+}
+.event.flipped .event-number { left: auto; right: -0.5rem; }
+
+.event-urdu {
+  position: relative;
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  line-height: 2.3;
+  color: var(--gold);
+  text-align: inherit;
+  direction: rtl;
+}
+.event:not(.flipped) .event-urdu { text-align: left; }
+
+.event-title {
+  position: relative;
+  margin-top: -0.4rem;
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.event-tagline {
+  margin-top: 0.2rem;
+  font-size: clamp(1.7rem, 5vw, 2.2rem);
+  color: var(--gold);
+}
+
+.event-desc {
+  margin-top: 0.9rem;
+  max-width: 460px;
+  font-size: clamp(1.08rem, 3.5vw, 1.22rem);
+  line-height: 1.75;
+  color: var(--cream);
+  opacity: 0.85;
+}
+.event.flipped .event-desc { margin-left: auto; }
+
+.event-line {
+  display: block;
+  width: 90px;
+  height: 1px;
+  margin-top: 1.6rem;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.event.flipped .event-line {
+  background: linear-gradient(270deg, var(--gold), transparent);
+}
+
+/* ---------- Mobile: tasveer upar, text neeche ---------- */
+@media (max-width: 760px) {
+  .event,
+  .event.flipped {
+    grid-template-columns: 1fr;
+    gap: 2.8rem;
+    text-align: center;
+  }
+  .event.flipped .event-media,
+  .event.flipped .event-text { order: 0; }
+  .event.flipped .event-text { text-align: center; }
+
+  .event-media { width: min(300px, 82vw); }
+
+  /* mobile par badge hi number dikha deta hai */
+  .event-number { display: none; }
+  .event-text { padding-top: 0.6rem; }
+  .event-urdu,
+  .event:not(.flipped) .event-urdu { text-align: center; }
+
+  .event-desc,
+  .event.flipped .event-desc { margin-left: auto; margin-right: auto; }
+
+  .event-line,
+  .event.flipped .event-line {
+    margin: 1.4rem auto 0;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+}

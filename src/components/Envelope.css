@@ -1,0 +1,209 @@
+.envelope-screen {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.6rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  overflow: hidden;
+  background: radial-gradient(circle, var(--brown) 0%, var(--bg) 45%, var(--bg-dark) 100%);
+  transition: opacity 0.7s ease 1.7s;
+}
+.fade-out { opacity: 0; }
+
+.env-head,
+.tap,
+.gatefold { position: relative; z-index: 1; }
+
+.env-eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.env-names {
+  margin-top: 0.4rem;
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  color: var(--gold-light);
+}
+.env-names span { color: var(--gold); }
+
+.tap {
+  font-size: 0.78rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  animation: pulse 1.6s infinite;
+}
+
+/* ---------- Gatefold card ---------- */
+.gatefold {
+  width: 250px;
+  height: 340px;
+  cursor: pointer;
+  perspective: 1400px;
+  outline: none;
+  filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.75));
+  animation: float 3.5s ease-in-out infinite;
+}
+.gatefold.open { animation: none; }
+
+/* andar ka hissa */
+.gf-inside {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid var(--gold);
+  background: radial-gradient(circle, var(--brown) 0%, var(--bg-dark) 80%);
+}
+.gf-glow {
+  position: absolute;
+  width: 10px;
+  height: 100%;
+  background: radial-gradient(ellipse, rgba(243, 229, 171, 0.9), transparent 70%);
+  transition: width 1.2s ease 0.6s;
+}
+.gatefold.open .gf-glow { width: 260%; }
+.gf-text {
+  position: relative;
+  font-size: 2.6rem;
+  color: var(--brown);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.8s ease 0.9s, transform 0.8s ease 0.9s;
+}
+.gatefold.open .gf-text { opacity: 1; transform: none; }
+
+/* do darwaze */
+.gf-door {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.35), transparent 40%),
+    linear-gradient(180deg, #f7efe0, #e9dcc3);
+  border: 1px solid #d9c49a;
+  transition: transform 1.3s cubic-bezier(0.7, 0, 0.3, 1) 0.45s;
+  backface-visibility: hidden;
+}
+/* andar ki patli gold lakeer */
+.gf-door::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(201, 165, 92, 0.7);
+}
+.gf-door.left {
+  left: 0;
+  border-radius: 4px 0 0 4px;
+  transform-origin: left center;
+}
+.gf-door.left::before { border-right: 0; }
+.gf-door.right {
+  right: 0;
+  border-radius: 0 4px 4px 0;
+  transform-origin: right center;
+}
+.gf-door.right::before { border-left: 0; }
+
+.gatefold.open .gf-door.left  { transform: rotateY(-115deg); }
+.gatefold.open .gf-door.right { transform: rotateY(115deg); }
+
+/* motiyon ki patti */
+.gf-pearls {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 28px;
+  transform: translateY(-50%);
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  background:
+    radial-gradient(circle at 40% 40%, #ffffff 0, #f4ede1 30%, #c9bba2 60%, transparent 64%) 0 2px / 12px 12px repeat-x,
+    radial-gradient(circle at 40% 40%, #ffffff 0, #f4ede1 30%, #c9bba2 60%, transparent 64%) 6px 13px / 12px 12px repeat-x,
+    linear-gradient(180deg, #efe4cf, #e2d3b5);
+}
+
+/* ---------- Wax seal ---------- */
+.wax-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  margin: -40px 0 0 -40px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  /* thodi tedhi-medhi shape, asli wax jaisi */
+  border-radius: 47% 53% 50% 50% / 52% 46% 54% 48%;
+  background: radial-gradient(circle at 35% 30%, #c62832, #8b1520 55%, #5e0c14);
+  box-shadow:
+    inset 0 -4px 8px rgba(0, 0, 0, 0.35),
+    inset 0 3px 6px rgba(255, 255, 255, 0.2),
+    0 6px 14px rgba(0, 0, 0, 0.45);
+  z-index: 5;
+  animation: sealGlow 2.4s ease-in-out infinite;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+/* andar ka gol chhapa (stamp) */
+.wax-seal::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(232, 213, 163, 0.55);
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.35);
+}
+/* chamak jo seal par se guzarti hai */
+.wax-seal::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -80%;
+  width: 50%;
+  height: 200%;
+  transform: rotate(25deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: shine 3s ease-in-out infinite;
+}
+.wax-seal .script {
+  position: relative;
+  font-size: 1.05rem;
+  line-height: 1;
+  padding-right: 0.15em; /* K ki dum ring se na takraye */
+  white-space: nowrap;
+  color: var(--gold-light);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+.gatefold:hover .wax-seal { transform: scale(1.08) rotate(-4deg); }
+.gatefold.open .wax-seal {
+  animation: none;
+  transform: scale(1.5) rotate(25deg);
+  opacity: 0;
+}
+
+@keyframes sealGlow {
+  0%, 100% { box-shadow: inset 0 -4px 8px rgba(0,0,0,.35), inset 0 3px 6px rgba(255,255,255,.2), 0 6px 14px rgba(0,0,0,.45), 0 0 0 0 rgba(201,165,92,.55); }
+  50%      { box-shadow: inset 0 -4px 8px rgba(0,0,0,.35), inset 0 3px 6px rgba(255,255,255,.2), 0 6px 14px rgba(0,0,0,.45), 0 0 0 12px rgba(201,165,92,0); }
+}
+@keyframes shine {
+  0%, 60% { left: -80%; }
+  100%    { left: 140%; }
+}
+@keyframes pulse { 50% { opacity: 0.4; } }
+@keyframes float { 50% { transform: translateY(-8px); } }
+
+@media (max-width: 400px) {
+  .gatefold { width: 220px; height: 300px; }
+}

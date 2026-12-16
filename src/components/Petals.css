@@ -1,0 +1,34 @@
+.petals {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none; /* clicks neeche tak jayenge */
+  z-index: 50;
+}
+
+/* bahar wala span: sirf upar se neeche girta hai */
+.petal-fall {
+  position: absolute;
+  top: -10%;
+  animation: fall linear infinite;
+}
+
+/* andar wala span: patti ki shape, lehrana aur ghoomna */
+.petal {
+  display: block;
+  border-radius: 150% 0 150% 0;
+  box-shadow: inset 2px 2px 4px rgba(255, 255, 255, 0.25);
+  animation: sway ease-in-out infinite alternate;
+}
+
+@keyframes fall {
+  to { transform: translateY(120vh); }
+}
+@keyframes sway {
+  from { transform: translateX(-25px) rotate(0deg); }
+  to   { transform: translateX(25px) rotate(200deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petals { display: none; }
+}
